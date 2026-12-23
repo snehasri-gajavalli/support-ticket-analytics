@@ -1,0 +1,6 @@
+priority,sort_order,response_target_hours,resolution_target_hours
+Critical,1,1.0,8.0
+High,2,4.0,24.0
+Medium,3,8.0,48.0
+Low,4,24.0,72.0
+Unknown,99,,

@@ -1,0 +1,29 @@
+{
+  "sla_targets_hours": {
+    "Critical": {"response": 1, "resolution": 8},
+    "High": {"response": 4, "resolution": 24},
+    "Medium": {"response": 8, "resolution": 48},
+    "Low": {"response": 24, "resolution": 72}
+  },
+  "column_map": {},
+  "column_aliases": {
+    "ticket_id": ["ticket_id", "id", "ticket_no", "ticket_number", "case_id"],
+    "issue_type": ["issue_type", "ticket_type", "issue_category", "category", "type"],
+    "priority": ["priority", "ticket_priority", "severity"],
+    "status": ["status", "ticket_status", "state"],
+    "channel": ["channel", "ticket_channel", "source"],
+    "created_at": ["created_at", "created", "created_date", "created_time", "creation_date", "date_created", "ticket_created", "ticket_created_at", "opened_at", "open_date", "submitted_at"],
+    "first_response_at": ["first_response_at", "first_response_time", "first_response", "first_response_date", "responded_at"],
+    "resolved_at": ["resolved_at", "time_to_resolution", "resolution_date", "resolved_date", "resolved_time", "closed_at", "closed_date"],
+    "response_hours": ["response_hours", "response_time_hours", "first_response_hours", "first_response_time_hours"],
+    "resolution_hours": ["resolution_hours", "resolution_time_hours", "time_to_resolution_hours"],
+    "satisfaction": ["satisfaction", "customer_satisfaction_rating", "satisfaction_rating", "satisfaction_score", "csat", "csat_score", "customer_satisfaction"]
+  },
+  "priority_map": {
+    "critical": "Critical", "urgent": "Critical", "p1": "Critical",
+    "high": "High", "p2": "High",
+    "medium": "Medium", "normal": "Medium", "p3": "Medium",
+    "low": "Low", "p4": "Low"
+  },
+  "closed_statuses": ["closed", "resolved", "solved", "completed", "done"]
+}

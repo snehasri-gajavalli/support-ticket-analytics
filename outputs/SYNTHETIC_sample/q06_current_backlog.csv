@@ -1,0 +1,21 @@
+issue_type,priority,open_tickets,open_past_resolution_target,avg_open_age_hours,oldest_open_hours
+Cancellation request,Medium,11,11,4274.7,7332.4
+Technical issue,Low,9,7,3779.9,8520.1
+Product inquiry,Low,8,5,854.2,3548.1
+Billing inquiry,Low,6,4,2650.2,6328.9
+Refund request,High,6,6,3171.7,6340.0
+Refund request,Medium,6,4,3321.4,6232.2
+Billing inquiry,High,5,4,3705.0,7634.7
+Product inquiry,High,5,4,3191.9,5089.0
+Product inquiry,Medium,5,4,1989.9,4086.0
+Cancellation request,Low,4,3,2430.6,6836.4
+Technical issue,High,4,4,4827.8,7198.6
+Technical issue,Medium,4,4,3173.7,5436.0
+Cancellation request,Critical,3,3,5180.9,7928.9
+Cancellation request,High,3,3,3544.9,7953.0
+Billing inquiry,Critical,2,2,1908.9,3587.4
+Billing inquiry,Medium,2,2,3985.3,7906.9
+Refund request,Critical,2,2,4919.4,6246.9
+Refund request,Low,2,2,3392.8,4156.7
+Technical issue,Critical,2,2,4972.5,5208.7
+Product inquiry,Critical,1,1,2452.1,2452.1

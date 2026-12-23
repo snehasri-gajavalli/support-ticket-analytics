@@ -1,0 +1,91 @@
+// Create each one with: right-click fact_tickets > New measure, then paste one block at a time.
+// SLA status columns come from the SQL views, so SQL and Power BI share one definition.
+
+// ---------- Volume and time ----------
+Tickets = COUNTROWS ( fact_tickets )
+
+Avg Response Hours = AVERAGE ( fact_tickets[response_hours] )
+
+Median Response Hours = MEDIAN ( fact_tickets[response_hours] )
+
+Avg Resolution Hours = AVERAGE ( fact_tickets[resolution_hours] )
+
+Median Resolution Hours = MEDIAN ( fact_tickets[resolution_hours] )
+
+Avg Satisfaction = AVERAGE ( fact_tickets[satisfaction] )
+
+Rated Tickets = COUNT ( fact_tickets[satisfaction] )
+
+// ---------- SLA (ticket = breached if either leg is breached) ----------
+SLA Met = CALCULATE ( [Tickets], fact_tickets[ticket_sla] = "Met" )
+
+SLA Breached = CALCULATE ( [Tickets], fact_tickets[ticket_sla] = "Breached" )
+
+SLA Judged = [SLA Met] + [SLA Breached]
+
+SLA Compliance % = DIVIDE ( [SLA Met], [SLA Judged] )
+
+Breach Rate % = DIVIDE ( [SLA Breached], [SLA Judged] )
+
+Response Compliance % =
+VAR Met = CALCULATE ( [Tickets], fact_tickets[response_sla] = "Met" )
+VAR Breached = CALCULATE ( [Tickets], fact_tickets[response_sla] = "Breached" )
+RETURN DIVIDE ( Met, Met + Breached )
+
+Resolution Compliance % =
+VAR Met = CALCULATE ( [Tickets], fact_tickets[resolution_sla] = "Met" )
+VAR Breached = CALCULATE ( [Tickets], fact_tickets[resolution_sla] = "Breached" )
+RETURN DIVIDE ( Met, Met + Breached )
+
+// ---------- Breach contribution ----------
+Share of Breaches % =
+DIVIDE ( [SLA Breached], CALCULATE ( [SLA Breached], REMOVEFILTERS ( dim_issue_type ) ) )
+
+Share of Judged Tickets % =
+DIVIDE ( [SLA Judged], CALCULATE ( [SLA Judged], REMOVEFILTERS ( dim_issue_type ) ) )
+
+Breach Index vs Volume = DIVIDE ( [Share of Breaches %], [Share of Judged Tickets %] )
+
+Top Breach Issue Type =
+VAR Ranked = TOPN ( 1, VALUES ( dim_issue_type[issue_type] ), [SLA Breached], DESC )
+RETURN CONCATENATEX ( Ranked, dim_issue_type[issue_type], ", " )
+
+// ---------- Backlog ----------
+Open Tickets = CALCULATE ( [Tickets], fact_tickets[is_open] = 1 )
+
+Open Past Resolution Target =
+CALCULATE ( [Tickets], fact_tickets[is_open] = 1, fact_tickets[resolution_sla] = "Breached" )
+
+Avg Open Age Hours = AVERAGE ( fact_tickets[open_age_hours] )
+
+Backlog at Period End =
+VAR LastDay = MAX ( dim_date[date] )
+RETURN
+    CALCULATE (
+        [Tickets],
+        REMOVEFILTERS ( dim_date ),
+        fact_tickets[in_backlog_trend] = 1,
+        fact_tickets[start_date] <= LastDay,
+        ISBLANK ( fact_tickets[resolved_date] ) || fact_tickets[resolved_date] > LastDay
+    )
+
+// ---------- By resolution date (uses the inactive relationship) ----------
+Resolved Tickets =
+CALCULATE (
+    [Tickets],
+    USERELATIONSHIP ( dim_date[date], fact_tickets[resolved_date] ),
+    NOT ISBLANK ( fact_tickets[resolved_date] )
+)
+
+Avg Resolution Hours by Resolved Date =
+CALCULATE ( [Avg Resolution Hours], USERELATIONSHIP ( dim_date[date], fact_tickets[resolved_date] ) )
+
+Median Resolution Hours by Resolved Date =
+CALCULATE ( [Median Resolution Hours], USERELATIONSHIP ( dim_date[date], fact_tickets[resolved_date] ) )
+
+Resolution Compliance % by Resolved Date =
+CALCULATE (
+    [Resolution Compliance %],
+    USERELATIONSHIP ( dim_date[date], fact_tickets[resolved_date] ),
+    NOT ISBLANK ( fact_tickets[resolved_date] )
+)

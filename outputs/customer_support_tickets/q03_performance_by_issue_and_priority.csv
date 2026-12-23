@@ -1,0 +1,21 @@
+issue_type,priority,tickets,response_measured,avg_response_hours,median_response_hours,resolution_measured,avg_resolution_hours,median_resolution_hours,rated_tickets,avg_satisfaction
+Billing inquiry,Critical,420,,,,80,6.8,5.23,143,2.97
+Billing inquiry,High,382,,,,60,7.04,5.16,135,3.1
+Billing inquiry,Low,398,,,,68,6.73,5.46,133,3.08
+Billing inquiry,Medium,434,,,,65,7.53,5.5,133,2.96
+Cancellation request,Critical,423,,,,72,7.79,6.08,145,2.9
+Cancellation request,High,398,,,,62,7.61,5.7,124,2.94
+Cancellation request,Low,414,,,,59,8.67,7.32,105,3.21
+Cancellation request,Medium,460,,,,72,6.86,6.15,142,3.11
+Product inquiry,Critical,403,,,,63,7.34,6.13,144,2.9
+Product inquiry,High,399,,,,61,7.82,7.12,131,3.21
+Product inquiry,Low,398,,,,66,7.91,7.88,118,2.9
+Product inquiry,Medium,441,,,,67,7.64,6.98,140,3.05
+Refund request,Critical,444,,,,71,7.33,5.52,147,2.95
+Refund request,High,448,,,,83,10.04,8.8,158,2.8
+Refund request,Low,440,,,,75,7.77,6.7,150,3.08
+Refund request,Medium,420,,,,75,7.08,5.68,141,2.91
+Technical issue,Critical,439,,,,88,6.65,6.26,147,3.07
+Technical issue,High,458,,,,89,7.44,6.48,157,2.9
+Technical issue,Low,413,,,,66,8.79,7.26,138,3.01
+Technical issue,Medium,437,,,,62,6.75,4.63,138,2.86

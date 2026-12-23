@@ -1,0 +1,18 @@
+rule,rows,action
+raw_rows,8469,read
+exact_duplicates,0,removed
+missing_ticket_id,0,removed
+repeated_ticket_id,0,"removed, last row kept"
+missing_issue_type,0,labelled Unknown
+missing_or_unknown_priority,0,"labelled Unknown, no SLA result"
+unreadable_first_response_at,0,set to blank
+slash_dates_first_response_at,0,read as month first; check this
+unreadable_resolved_at,0,set to blank
+slash_dates_resolved_at,0,read as month first; check this
+satisfaction_outside_1_to_5,0,set to blank
+missing_status,0,treated as open
+response_before_creation,0,excluded from response metrics
+resolved_before_clock_start,1365,excluded from resolution metrics
+open_but_has_resolution_time,0,"kept open, old resolution time ignored"
+closed_without_usable_resolution_time,1365,no resolution result; left out of backlog trend
+clean_rows,8469,loaded

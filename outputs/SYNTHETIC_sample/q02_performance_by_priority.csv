@@ -1,0 +1,6 @@
+priority,tickets,response_measured,avg_response_hours,median_response_hours,resolution_measured,avg_resolution_hours,median_resolution_hours,rated_tickets,avg_satisfaction
+Critical,307,306,0.81,0.62,295,6.42,5.22,203,3.13
+High,769,767,2.7,2.13,734,20.45,16.68,516,3.07
+Low,747,746,14.56,11.13,715,64.39,51.73,476,3.12
+Medium,1169,1167,5.88,4.47,1136,39.89,32.61,785,3.0
+Unknown,8,8,5.61,3.74,8,34.47,31.81,6,4.67

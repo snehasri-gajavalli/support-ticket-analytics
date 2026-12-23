@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Third-party Kaggle file: download it yourself, see README
+data/customer_support_tickets.csv

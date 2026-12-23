@@ -1,0 +1,6 @@
+issue_type,tickets,response_measured,avg_response_hours,median_response_hours,resolution_measured,avg_resolution_hours,median_resolution_hours,rated_tickets,avg_satisfaction
+Billing inquiry,1634,,,,273,7.01,5.27,544,3.03
+Cancellation request,1695,,,,265,7.69,6.37,516,3.03
+Product inquiry,1641,,,,257,7.68,6.98,533,3.02
+Refund request,1752,,,,304,8.12,6.71,596,2.93
+Technical issue,1747,,,,305,7.37,6.38,580,2.96

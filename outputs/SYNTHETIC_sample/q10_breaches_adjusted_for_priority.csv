@@ -1,0 +1,6 @@
+issue_type,actual_breaches,expected_breaches,actual_vs_expected
+Refund request,252,239.6,1.052
+Product inquiry,259,251.2,1.031
+Cancellation request,262,256.9,1.02
+Technical issue,206,217.2,0.948
+Billing inquiry,223,237.1,0.941

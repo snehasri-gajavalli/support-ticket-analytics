@@ -1,0 +1,6 @@
+breach_rank,issue_type,judged_tickets,breaches,share_of_breaches_pct,share_of_judged_tickets_pct,breach_rate_pct,index_vs_volume
+1,Cancellation request,633,262,21.8,21.39,41.39,1.019
+2,Product inquiry,619,259,21.55,20.91,41.84,1.03
+3,Refund request,588,252,20.97,19.86,42.86,1.055
+4,Billing inquiry,585,223,18.55,19.76,38.12,0.939
+5,Technical issue,535,206,17.14,18.07,38.5,0.948

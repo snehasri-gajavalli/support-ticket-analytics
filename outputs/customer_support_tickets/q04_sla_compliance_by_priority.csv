@@ -1,0 +1,16 @@
+priority,sla,met,breached,pending,not_measurable,compliance_pct
+All,Resolution,1270,668,2347,4184,65.53
+Critical,Resolution,240,633,212,1044,27.49
+High,Resolution,355,35,641,1054,91.03
+Low,Resolution,334,0,723,1006,100.0
+Medium,Resolution,341,0,771,1080,100.0
+All,Response,0,0,0,8469,
+Critical,Response,0,0,0,2129,
+High,Response,0,0,0,2085,
+Low,Response,0,0,0,2063,
+Medium,Response,0,0,0,2192,
+All,Ticket (either),1270,668,2347,4184,65.53
+Critical,Ticket (either),240,633,212,1044,27.49
+High,Ticket (either),355,35,641,1054,91.03
+Low,Ticket (either),334,0,723,1006,100.0
+Medium,Ticket (either),341,0,771,1080,100.0
